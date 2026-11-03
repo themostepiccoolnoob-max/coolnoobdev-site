@@ -82,6 +82,10 @@
         <span class="card-visual"><img src="custom-sprint-shift-ctrl-thumbnail.png" alt="Custom Sprint Animations Shift and Ctrl tutorial thumbnail"><span class="play-dot">▶</span></span>
         <span class="card-content"><span class="card-tag"><span class="tag-dot"></span> MOVEMENT</span><strong>How To Make Custom Sprint Animations (Shift / Ctrl)</strong><span class="card-description">Use Shift or Ctrl to sprint, with custom idle, walk, sprint, and jump animations.</span><span class="card-bottom"><span>▶ &nbsp;Open tutorial</span><span class="card-arrow">↗</span></span></span>
       </button>
+      <button class="tutorial-card" data-tutorial="jumpscare" data-year="2026" type="button">
+        <span class="card-visual"><img src="animated-jumpscare-thumbnail.png" alt="Animated Jumpscare Roblox tutorial thumbnail"><span class="play-dot">▶</span></span>
+        <span class="card-content"><span class="card-tag"><span class="tag-dot"></span> HORROR</span><strong>How to Make an Animated Jumpscare</strong><span class="card-description">Create a close-up jumpscare with a looping rig animation, camera shake, and optional player death.</span><span class="card-bottom"><span>▶ &nbsp;Open tutorial</span><span class="card-arrow">↗</span></span></span>
+      </button>
     </section>
 
     <section class="tutorial-view hidden" id="sprint-tutorial">
@@ -228,6 +232,25 @@
         <div class="code-footer"><span><i></i> Luau script</span><span>Change the settings and animation IDs to customise it</span></div>
       </div>
       <section class="video-card"><div class="video-icon youtube-icon"><img src="youtube-icon.png" alt="" aria-hidden="true"></div><div class="video-text"><span class="section-kicker">FOLLOW ALONG</span><h2>Watch the video tutorial</h2><p>See how to set up Shift and Ctrl sprinting with custom animations.</p></div><a class="video-link" href="https://www.youtube.com/watch?v=etN8k1ettWQ" target="_blank" rel="noreferrer"><img class="action-icon" src="youtube-icon.png" alt="" aria-hidden="true">Watch on YouTube <span>↗</span></a></section>
+    </section>
+
+    <section class="tutorial-view hidden" id="jumpscare-tutorial">
+      <button class="back-link" data-back-home type="button"><span>←</span> All tutorials</button>
+      <div class="tutorial-heading"><h1>How to Make an Animated<br><span class="gradient-text">Jumpscare</span></h1><p>Trigger a close-up jumpscare when a player touches your rig. The camera shakes, the rig animation loops during the scare, and you can choose whether the player dies afterward.</p></div>
+      <div class="placement-note"><span class="note-icon">⌘</span><div><strong>Set up the rig</strong><span>Put your jumpscare rig directly in <b>Workspace</b> and name it <b>Rig</b> (or change RIG_NAME in the LocalScript). Add a <b>Humanoid</b> or <b>AnimationController</b> so it can play an animation.</span></div><span class="path-chip">Workspace</span></div>
+      <div class="code-panel">
+        <div class="code-toolbar"><div class="file-title"><span class="file-icon">SERVER</span><span>AnimatedJumpscare.server.lua</span></div><div class="code-actions"><a class="download-btn" href="animated-jumpscare-rig.lua" download>↓ <span>Download</span></a><button class="copy-btn" id="copy-jumpscare-rig" type="button"><img class="copy-icon" src="copy-icon.png" alt="" aria-hidden="true"> Copy script</button></div></div>
+        <pre class="code-scroll"><code id="jumpscare-rig-code">Loading script…</code></pre>
+        <div class="code-footer"><span><i></i> Script</span><span>Place inside the jumpscare rig</span></div>
+      </div>
+      <div class="placement-note" style="margin-top:16px"><span class="note-icon">⌘</span><div><strong>Place the camera script</strong><span>Add a <b>LocalScript</b> to <b>StarterPlayer → StarterPlayerScripts</b>. Set your animation and sound IDs in its settings. Leave ANIMATION_ID blank to skip the animation.</span></div><span class="path-chip">StarterPlayerScripts</span></div>
+      <div class="code-panel">
+        <div class="code-toolbar"><div class="file-title"><span class="file-icon">LOCAL</span><span>AnimatedJumpscare.client.lua</span></div><div class="code-actions"><a class="download-btn" href="animated-jumpscare-client.lua" download>↓ <span>Download</span></a><button class="copy-btn" id="copy-jumpscare-client" type="button"><img class="copy-icon" src="copy-icon.png" alt="" aria-hidden="true"> Copy script</button></div></div>
+        <pre class="code-scroll"><code id="jumpscare-client-code">Loading script…</code></pre>
+        <div class="code-footer"><span><i></i> LocalScript</span><span>Set animation, sound, and camera options near the top</span></div>
+      </div>
+      <div class="placement-note" style="margin-top:16px"><span class="note-icon">✓</span><div><strong>Automatic RemoteEvent setup</strong><span>The server script creates <b>RigJumpscare</b> in <b>ReplicatedStorage</b> if it is missing. Set KILL_AFTER_JUMPSCARE to false if you do not want the jumpscare to eliminate the player.</span></div><span class="path-chip">Ready to test</span></div>
+      <section class="video-card"><div class="video-icon youtube-icon"><img src="youtube-icon.png" alt="" aria-hidden="true"></div><div class="video-text"><span class="section-kicker">FOLLOW ALONG</span><h2>Watch the video tutorial</h2><p>See how to build the animated jumpscare and set up both scripts.</p></div><a class="video-link" href="https://www.youtube.com/watch?v=FIAjedZ77Pg" target="_blank" rel="noreferrer"><img class="action-icon" src="youtube-icon.png" alt="" aria-hidden="true">Watch on YouTube <span>↗</span></a></section>
     </section>
   </main>
   <footer><a class="brand footer-brand" href="#home"><span>CoolNoob<span class="brand-accent">Dev.com</span></span></a><span>Unofficial creator tutorials · Not affiliated with or endorsed by Roblox Corporation</span><span>© <span id="year"></span> CoolNoobDev</span></footer>

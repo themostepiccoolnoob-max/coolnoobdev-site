@@ -13,7 +13,8 @@ const tutorialViews = {
   gamepasstool: document.getElementById('gamepasstool-tutorial'),
   mobilegui: document.getElementById('mobilegui-tutorial'),
   customanimations: document.getElementById('customanimations-tutorial'),
-  sprintshiftctrl: document.getElementById('sprintshiftctrl-tutorial')
+  sprintshiftctrl: document.getElementById('sprintshiftctrl-tutorial'),
+  jumpscare: document.getElementById('jumpscare-tutorial')
 };
 const toast = document.getElementById('toast');
 
@@ -32,7 +33,7 @@ function showTutorial(name) {
   homeView.classList.add('hidden');
   Object.values(tutorialViews).forEach(view => view.classList.add('hidden'));
   tutorialViews[name].classList.remove('hidden');
-  const routes = {sprint:'custom-sprint-animations', crouch:'crouch-system', daynight:'day-night-cycle', redeem:'redeem-codes-system', welcome:'welcome-badge', customtools:'custom-tool-animations', objective:'objective-system', sprintstamina:'sprint-stamina-system', custommenu:'customisable-main-menu', enemynpc:'enemy-npc', gamepasstool:'gamepass-tool', mobilegui:'mobile-gui', customanimations:'custom-roblox-animations', sprintshiftctrl:'custom-sprint-animations-shift-ctrl'};
+  const routes = {sprint:'custom-sprint-animations', crouch:'crouch-system', daynight:'day-night-cycle', redeem:'redeem-codes-system', welcome:'welcome-badge', customtools:'custom-tool-animations', objective:'objective-system', sprintstamina:'sprint-stamina-system', custommenu:'customisable-main-menu', enemynpc:'enemy-npc', gamepasstool:'gamepass-tool', mobilegui:'mobile-gui', customanimations:'custom-roblox-animations', sprintshiftctrl:'custom-sprint-animations-shift-ctrl', jumpscare:'animated-jumpscare'};
   history.replaceState(null, '', `#${routes[name]}`);
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -51,7 +52,7 @@ document.getElementById('nav-home').addEventListener('click', event => {
   showHome();
 });
 function openRoute() {
-  const routes = {'#crouch-system':'crouch', '#custom-sprint-animations':'sprint', '#day-night-cycle':'daynight', '#redeem-codes-system':'redeem', '#welcome-badge':'welcome', '#custom-tool-animations':'customtools', '#objective-system':'objective', '#sprint-stamina-system':'sprintstamina', '#customisable-main-menu':'custommenu', '#enemy-npc':'enemynpc', '#gamepass-tool':'gamepasstool', '#mobile-gui':'mobilegui', '#custom-roblox-animations':'customanimations', '#custom-sprint-animations-shift-ctrl':'sprintshiftctrl'};
+  const routes = {'#crouch-system':'crouch', '#custom-sprint-animations':'sprint', '#day-night-cycle':'daynight', '#redeem-codes-system':'redeem', '#welcome-badge':'welcome', '#custom-tool-animations':'customtools', '#objective-system':'objective', '#sprint-stamina-system':'sprintstamina', '#customisable-main-menu':'custommenu', '#enemy-npc':'enemynpc', '#gamepass-tool':'gamepasstool', '#mobile-gui':'mobilegui', '#custom-roblox-animations':'customanimations', '#custom-sprint-animations-shift-ctrl':'sprintshiftctrl', '#animated-jumpscare':'jumpscare'};
   if (routes[location.hash]) showTutorial(routes[location.hash]);
   else showHome();
 }
@@ -59,6 +60,8 @@ openRoute();
 loadCode('custom-sprint-animations.lua', 'script-code');
 loadCode('custom-roblox-animations.lua', 'customanimations-code');
 loadCode('custom-sprint-animations-shift-ctrl.lua', 'sprintshiftctrl-code');
+loadCode('animated-jumpscare-rig.lua', 'jumpscare-rig-code');
+loadCode('animated-jumpscare-client.lua', 'jumpscare-client-code');
 loadCode('day-night-cycle.lua', 'daynight-code');
 loadCode('welcome-badge.lua', 'welcome-code');
 loadCode('sprint-stamina.lua', 'sprintstamina-code');
@@ -93,7 +96,8 @@ const searchAliases = {
   gamepasstool: 'game pass gamepass purchase tool sword local server script',
   mobilegui: 'mobile gui interface autoscale autoscale lite plugin phone screen scale',
   customanimations: 'custom roblox animations mobile model avatar animation system',
-  sprintshiftctrl: 'sprint custom animation shift ctrl control walk idle jump movement'
+  sprintshiftctrl: 'sprint custom animation shift ctrl control walk idle jump movement',
+  jumpscare: 'jumpscare jump scare horror scary rig animation camera shake sound kill death local script server script'
 };
 function updateSearch() {
   const terms = searchInput.value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || [];
@@ -149,3 +153,6 @@ setupCopy('copy-welcome', 'welcome-code');
 setupCopy('copy-sprintstamina', 'sprintstamina-code');
 setupCopy('copy-gamepass-client', 'gamepass-client-code');
 setupCopy('copy-gamepass-server', 'gamepass-server-code');
+
+setupCopy('copy-jumpscare-rig', 'jumpscare-rig-code');
+setupCopy('copy-jumpscare-client', 'jumpscare-client-code');
