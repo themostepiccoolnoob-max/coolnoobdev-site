@@ -20,3 +20,4 @@ body{background:linear-gradient(180deg,rgba(8,20,33,.15),rgba(8,20,33,.28)),radi
 
 .back-link{font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:4px}.back-link span{font-size:25px;line-height:1;margin-right:7px}
 .model-glyph img{display:block;width:16px;height:16px;object-fit:contain}
+.note-icon img{display:block;width:26px;height:26px;object-fit:contain}
